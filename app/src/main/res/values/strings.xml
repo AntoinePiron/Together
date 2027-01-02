@@ -10,23 +10,21 @@
     <string name="nav_finance">Finance</string>
 
     <!-- Common labels & controls -->
-    <string name="action_add">Add</string>
-    <string name="action_see_all">See all</string>
     <string name="action_details">Details</string>
-    <string name="action_close">Close</string>
     <string name="action_switch_theme">Switch theme</string>
     <string name="action_switch_language">Switch language</string>
+    <string name="language_system">System default</string>
     <string name="language_english">English</string>
     <string name="language_french">Français</string>
-    <string name="member1_label">member1</string>
-    <string name="member2_label">member2</string>
+    <string name="member1_label">Member 1</string>
+    <string name="member2_label">Member 2</string>
     <string name="member1_badge">M1</string>
     <string name="member2_badge">M2</string>
-    <string name="household_badge">M1+M2</string>
     <string name="filter_all">All</string>
     <string name="filter_together">Together</string>
-    <string name="sync_badge">Synced</string>
-    <string name="phase_notice_format">Phase %1$d ready</string>
+    <string name="status_coming_soon">Coming soon</string>
+    <string name="status_not_connected">Not connected</string>
+    <string name="coming_soon_snackbar">Coming soon in an upcoming update.</string>
 
     <!-- Home dashboard -->
     <string name="home_title">Our Home</string>
@@ -37,7 +35,7 @@
     <string name="home_meal_dinner">Dinner</string>
     <string name="home_meal_empty">Not planned yet</string>
     <string name="home_events_title">Upcoming events</string>
-    <string name="home_events_empty">Connect your shared Google Calendar in Phase 5 to see upcoming events here.</string>
+    <string name="home_events_empty">Connect your shared Google Calendar to see upcoming events here.</string>
     <string name="home_envelopes_title">Monthly envelopes</string>
     <string name="home_envelope_groceries">Groceries</string>
     <string name="home_envelope_dining">Dining &amp; Outings</string>
@@ -58,7 +56,7 @@
     <string name="quick_add_idea">Add idea</string>
     <string name="quick_add_idea_desc">Include budget &amp; duration</string>
     <string name="quick_add_event">Add event</string>
-    <string name="quick_add_event_desc">Sync to shared calendar</string>
+    <string name="quick_add_event_desc">Add to shared calendar</string>
 
     <!-- Meals & Groceries -->
     <string name="meals_tab_groceries">Groceries</string>
@@ -68,7 +66,7 @@
     <string name="meals_store_market">Local market</string>
     <string name="meals_store_frozen">Frozen</string>
     <string name="meals_groceries_empty_title">Your shopping list is empty</string>
-    <string name="meals_groceries_empty_body">Offline-first real-time groceries sync arrives in Phase 2.</string>
+    <string name="meals_groceries_empty_body">Add items for your next trip and check them off together at the store.</string>
     <string name="meals_planning_empty_title">Plan lunch and dinner</string>
     <string name="meals_planning_empty_body">Tap any day slot to assign a saved dish, type a free-text meal, or export ingredients to Groceries.</string>
     <string name="meals_dishes_empty_title">Your dish catalog starts here</string>
@@ -78,9 +76,8 @@
 
     <!-- Calendar -->
     <string name="calendar_title">Shared calendar</string>
-    <string name="calendar_sync_google">Google Calendar</string>
-    <string name="calendar_empty_title">No events connected yet</string>
-    <string name="calendar_empty_body">OAuth sync with your shared Google Calendar and member filters will be wired in Phase 5.</string>
+    <string name="calendar_empty_title">No calendar connected yet</string>
+    <string name="calendar_empty_body">Connect your shared Google Calendar to view events together and filter by member.</string>
     <string name="calendar_add_event_fab">Event</string>
 
     <!-- Idea Box -->
@@ -114,8 +111,8 @@
     <string name="finance_savings_meta">Shared projects</string>
     <string name="finance_provision_meta">Multi-month provision</string>
     <string name="finance_monthly_empty_title">Monthly transfers &amp; summary</string>
-    <string name="finance_monthly_empty_body">Fixed charges, funded envelopes, and each member transfer appear here after setting up your budget plan in Phase 4.</string>
+    <string name="finance_monthly_empty_body">Fixed charges, funded envelopes, and monthly transfers will appear here once your budget plan is set up.</string>
     <string name="finance_plan_empty_title">Versioned prorata split plans</string>
-    <string name="finance_plan_empty_body">Configure salaries for member1 and member2, split modes (prorata, 50/50, single member), and one-off expenses without affecting past months.</string>
-    <string name="finance_import_hint">Batch CSV import will be available in Finance settings once core setup is complete.</string>
+    <string name="finance_plan_empty_body">Configure incomes for Member 1 and Member 2, split modes (prorata, 50/50, single member), and one-off expenses without affecting past months.</string>
+    <string name="finance_import_hint">You can import past history (CSV) from Finance settings.</string>
 </resources>

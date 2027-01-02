@@ -26,7 +26,23 @@ enum class AppLanguage(
     ;
 
     companion object {
-        fun fromLanguageTag(tag: String): AppLanguage =
-            entries.firstOrNull { tag.startsWith(it.languageTag, ignoreCase = true) } ?: ENGLISH
+        /**
+         * Parses a single BCP-47/POSIX locale tag or a comma-separated tag list
+         * (e.g. `"de-DE,fr-FR"` or `"fr_FR"`) by matching each primary language
+         * subtag exactly. Falls back to [ENGLISH] if none match.
+         */
+        fun fromLanguageTag(tag: String): AppLanguage {
+            val tags = tag.split(',')
+            for (rawTag in tags) {
+                val primarySubtag = rawTag
+                    .trim()
+                    .substringBefore('-')
+                    .substringBefore('_')
+                if (primarySubtag.isEmpty()) continue
+                val match = entries.firstOrNull { it.languageTag.equals(primarySubtag, ignoreCase = true) }
+                if (match != null) return match
+            }
+            return ENGLISH
+        }
     }
 }

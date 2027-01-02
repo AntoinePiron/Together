@@ -216,7 +216,7 @@ fun IdeasScreen(
                         modifier = Modifier.size(20.dp),
                     )
                     StatusPill(
-                        text = stringResource(R.string.phase_notice_format, 3),
+                        text = stringResource(R.string.status_coming_soon),
                         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                         contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                     )

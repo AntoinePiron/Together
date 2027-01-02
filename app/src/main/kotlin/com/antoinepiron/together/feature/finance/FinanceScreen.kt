@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -44,7 +46,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.os.ConfigurationCompat
 import com.antoinepiron.together.R
 import com.antoinepiron.together.core.designsystem.SegmentedPillBar
 import com.antoinepiron.together.core.designsystem.StatusPill
@@ -53,6 +57,7 @@ import com.antoinepiron.together.core.designsystem.TogetherCard
 import com.antoinepiron.together.core.designsystem.TogetherSubCard
 import com.antoinepiron.together.core.designsystem.TogetherThemeTokens
 import com.antoinepiron.together.core.i18n.LocaleFormatters
+import java.util.Locale
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -61,7 +66,9 @@ fun FinanceScreen(
 ) {
     var selectedSubTab by rememberSaveable { mutableIntStateOf(0) }
     val configuration = LocalConfiguration.current
-    val locale = remember(configuration) { configuration.locales[0] }
+    val locale = remember(configuration) {
+        ConfigurationCompat.getLocales(configuration)[0] ?: Locale.getDefault()
+    }
     val extended = TogetherThemeTokens.colors
 
     val subTabs = listOf(
@@ -175,7 +182,7 @@ fun FinanceScreen(
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             EnvelopeTile(
@@ -183,18 +190,18 @@ fun FinanceScreen(
                                 meta = stringResource(R.string.finance_monthly_budget_meta),
                                 amount = LocaleFormatters.formatCents(0L, locale = locale),
                                 accent = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
                             )
                             EnvelopeTile(
                                 title = stringResource(R.string.home_envelope_dining),
                                 meta = stringResource(R.string.finance_monthly_budget_meta),
                                 amount = LocaleFormatters.formatCents(0L, locale = locale),
                                 accent = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
                             )
                         }
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             EnvelopeTile(
@@ -202,14 +209,14 @@ fun FinanceScreen(
                                 meta = stringResource(R.string.finance_savings_meta),
                                 amount = LocaleFormatters.formatCents(0L, locale = locale),
                                 accent = MaterialTheme.colorScheme.tertiary,
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
                             )
                             EnvelopeTile(
                                 title = stringResource(R.string.home_envelope_provisions),
                                 meta = stringResource(R.string.finance_provision_meta),
                                 amount = LocaleFormatters.formatCents(0L, locale = locale),
                                 accent = extended.member1,
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
                             )
                         }
                     }
@@ -229,7 +236,7 @@ fun FinanceScreen(
                 item {
                     TogetherCard {
                         StatusPill(
-                            text = stringResource(R.string.phase_notice_format, 4),
+                            text = stringResource(R.string.status_coming_soon),
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                         )
@@ -251,7 +258,7 @@ fun FinanceScreen(
                 item {
                     TogetherCard {
                         StatusPill(
-                            text = stringResource(R.string.phase_notice_format, 4),
+                            text = stringResource(R.string.status_coming_soon),
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
@@ -285,18 +292,22 @@ private fun EnvelopeTile(
             text = title,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = amount,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold).merge(TabularNumberModifier),
             color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = meta,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         LinearProgressIndicator(
             progress = { 0f },

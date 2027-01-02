@@ -16,10 +16,13 @@ data class TogetherExtendedColors(
     val activeNavPill: Color,
     val hairlineBorder: Color,
     val member1: Color,
+    val onMember1: Color,
     val member1Soft: Color,
     val member2: Color,
+    val onMember2: Color,
     val member2Soft: Color,
     val household: Color,
+    val onHousehold: Color,
     val householdSoft: Color,
 )
 
@@ -28,10 +31,13 @@ private val LightExtendedColors = TogetherExtendedColors(
     activeNavPill = ActivePillLight,
     hairlineBorder = CreamBorder,
     member1 = Member1Light,
+    onMember1 = Color.White,
     member1Soft = Member1SoftLight,
     member2 = Member2Light,
+    onMember2 = Color.White,
     member2Soft = Member2SoftLight,
     household = HouseholdLight,
+    onHousehold = Color.White,
     householdSoft = HouseholdSoftLight,
 )
 
@@ -40,10 +46,13 @@ private val DarkExtendedColors = TogetherExtendedColors(
     activeNavPill = ActivePillDark,
     hairlineBorder = EspressoBorder,
     member1 = Member1Dark,
+    onMember1 = OnMember1Dark,
     member1Soft = Member1SoftDark,
     member2 = Member2Dark,
+    onMember2 = OnMember2Dark,
     member2Soft = Member2SoftDark,
     household = HouseholdDark,
+    onHousehold = OnHouseholdDark,
     householdSoft = HouseholdSoftDark,
 )
 
@@ -59,7 +68,7 @@ private val TogetherLightColorScheme = lightColorScheme(
     secondaryContainer = SageContainerLight,
     onSecondaryContainer = SageOnContainerLight,
     tertiary = OchreLight,
-    onTertiary = Color.White,
+    onTertiary = OchreOnTertiaryLight,
     tertiaryContainer = OchreContainerLight,
     onTertiaryContainer = OchreOnContainerLight,
     background = CreamBackground,
@@ -68,6 +77,12 @@ private val TogetherLightColorScheme = lightColorScheme(
     onSurface = CreamInk,
     surfaceVariant = CreamSurfaceVariant,
     onSurfaceVariant = CreamInkMuted,
+    surfaceContainerLowest = CreamSurfaceContainerLowest,
+    surfaceContainerLow = CreamSurfaceContainerLow,
+    surfaceContainer = CreamSurfaceContainer,
+    surfaceContainerHigh = CreamSurfaceContainerHigh,
+    surfaceContainerHighest = CreamSurfaceContainerHighest,
+    outline = CreamOutline,
     outlineVariant = CreamBorder,
 )
 
@@ -81,7 +96,7 @@ private val TogetherDarkColorScheme = darkColorScheme(
     secondaryContainer = SageContainerDark,
     onSecondaryContainer = SageOnContainerDark,
     tertiary = OchreDark,
-    onTertiary = Color(0xFF281B05),
+    onTertiary = OchreOnTertiaryDark,
     tertiaryContainer = OchreContainerDark,
     onTertiaryContainer = OchreOnContainerDark,
     background = EspressoBackground,
@@ -90,6 +105,12 @@ private val TogetherDarkColorScheme = darkColorScheme(
     onSurface = EspressoInk,
     surfaceVariant = EspressoSurfaceVariant,
     onSurfaceVariant = EspressoInkMuted,
+    surfaceContainerLowest = EspressoSurfaceContainerLowest,
+    surfaceContainerLow = EspressoSurfaceContainerLow,
+    surfaceContainer = EspressoSurfaceContainer,
+    surfaceContainerHigh = EspressoSurfaceContainerHigh,
+    surfaceContainerHighest = EspressoSurfaceContainerHighest,
+    outline = EspressoOutline,
     outlineVariant = EspressoBorder,
 )
 

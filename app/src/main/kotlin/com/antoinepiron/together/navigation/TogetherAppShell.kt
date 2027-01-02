@@ -1,18 +1,27 @@
 package com.antoinepiron.together.navigation
 
 import android.content.res.Configuration
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.ShoppingBasket
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
@@ -24,20 +33,29 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.os.ConfigurationCompat
 import com.antoinepiron.together.R
 import com.antoinepiron.together.core.designsystem.TogetherSubCard
 import com.antoinepiron.together.core.designsystem.TogetherTheme
@@ -48,6 +66,8 @@ import com.antoinepiron.together.feature.finance.FinanceScreen
 import com.antoinepiron.together.feature.home.HomeScreen
 import com.antoinepiron.together.feature.ideas.IdeasScreen
 import com.antoinepiron.together.feature.meals.MealsScreen
+import java.util.Locale
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,7 +75,8 @@ fun TogetherAppShell(
     isDarkTheme: Boolean,
     onToggleTheme: () -> Unit,
     currentLanguage: AppLanguage,
-    onSelectLanguage: (AppLanguage) -> Unit,
+    isSystemLanguage: Boolean,
+    onSelectLanguage: (AppLanguage?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var currentDestination by rememberSaveable { mutableStateOf(TogetherDestination.HOME) }
@@ -63,11 +84,27 @@ fun TogetherAppShell(
     var mealsStoreFilter by rememberSaveable { mutableIntStateOf(0) }
     var showQuickAddSheet by rememberSaveable { mutableStateOf(false) }
 
+    val saveableStateHolder = rememberSaveableStateHolder()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
+    val comingSoonMessage = stringResource(R.string.coming_soon_snackbar)
     val extended = TogetherThemeTokens.colors
+
+    val showComingSoon: () -> Unit = {
+        coroutineScope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            snackbarHostState.showSnackbar(comingSoonMessage)
+        }
+    }
+
+    BackHandler(enabled = currentDestination != TogetherDestination.HOME) {
+        currentDestination = TogetherDestination.HOME
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         floatingActionButton = {
             when {
                 currentDestination == TogetherDestination.HOME -> {
@@ -86,7 +123,7 @@ fun TogetherAppShell(
 
                 currentDestination == TogetherDestination.IDEAS -> {
                     ExtendedFloatingActionButton(
-                        onClick = {},
+                        onClick = showComingSoon,
                         shape = RoundedCornerShape(18.dp),
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -97,7 +134,7 @@ fun TogetherAppShell(
 
                 currentDestination == TogetherDestination.CALENDAR -> {
                     ExtendedFloatingActionButton(
-                        onClick = {},
+                        onClick = showComingSoon,
                         shape = RoundedCornerShape(18.dp),
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -108,7 +145,7 @@ fun TogetherAppShell(
 
                 currentDestination == TogetherDestination.MEALS && mealsSubTab == 2 -> {
                     ExtendedFloatingActionButton(
-                        onClick = {},
+                        onClick = showComingSoon,
                         shape = RoundedCornerShape(18.dp),
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -133,7 +170,7 @@ fun TogetherAppShell(
                             icon = {
                                 Icon(
                                     imageVector = if (selected) destination.selectedIcon else destination.unselectedIcon,
-                                    contentDescription = stringResource(destination.labelRes),
+                                    contentDescription = null,
                                 )
                             },
                             label = {
@@ -168,27 +205,33 @@ fun TogetherAppShell(
                 targetState = currentDestination,
                 label = "together_tab_transition",
             ) { destination ->
-                when (destination) {
-                    TogetherDestination.HOME -> HomeScreen(
-                        isDarkTheme = isDarkTheme,
-                        onToggleTheme = onToggleTheme,
-                        currentLanguage = currentLanguage,
-                        onSelectLanguage = onSelectLanguage,
-                        onOpenMeals = { currentDestination = TogetherDestination.MEALS },
-                        onOpenFinance = { currentDestination = TogetherDestination.FINANCE },
-                        onOpenIdeas = { currentDestination = TogetherDestination.IDEAS },
-                    )
+                saveableStateHolder.SaveableStateProvider(key = destination.name) {
+                    when (destination) {
+                        TogetherDestination.HOME -> HomeScreen(
+                            isDarkTheme = isDarkTheme,
+                            onToggleTheme = onToggleTheme,
+                            currentLanguage = currentLanguage,
+                            isSystemLanguage = isSystemLanguage,
+                            onSelectLanguage = onSelectLanguage,
+                            onOpenMealPlanning = {
+                                mealsSubTab = 1
+                                currentDestination = TogetherDestination.MEALS
+                            },
+                            onOpenFinance = { currentDestination = TogetherDestination.FINANCE },
+                            onOpenIdeas = { currentDestination = TogetherDestination.IDEAS },
+                        )
 
-                    TogetherDestination.MEALS -> MealsScreen(
-                        selectedSubTab = mealsSubTab,
-                        onSelectSubTab = { mealsSubTab = it },
-                        selectedStoreIndex = mealsStoreFilter,
-                        onSelectStoreIndex = { mealsStoreFilter = it },
-                    )
+                        TogetherDestination.MEALS -> MealsScreen(
+                            selectedSubTab = mealsSubTab,
+                            onSelectSubTab = { mealsSubTab = it },
+                            selectedStoreIndex = mealsStoreFilter,
+                            onSelectStoreIndex = { mealsStoreFilter = it },
+                        )
 
-                    TogetherDestination.CALENDAR -> CalendarScreen()
-                    TogetherDestination.IDEAS -> IdeasScreen()
-                    TogetherDestination.FINANCE -> FinanceScreen()
+                        TogetherDestination.CALENDAR -> CalendarScreen()
+                        TogetherDestination.IDEAS -> IdeasScreen()
+                        TogetherDestination.FINANCE -> FinanceScreen()
+                    }
                 }
             }
         }
@@ -196,6 +239,15 @@ fun TogetherAppShell(
 
     if (showQuickAddSheet) {
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val dismissAndNavigate: (() -> Unit) -> Unit = { navigate ->
+            coroutineScope.launch { sheetState.hide() }.invokeOnCompletion {
+                if (!sheetState.isVisible) {
+                    showQuickAddSheet = false
+                }
+                navigate()
+            }
+        }
+
         ModalBottomSheet(
             onDismissRequest = { showQuickAddSheet = false },
             sheetState = sheetState,
@@ -219,45 +271,51 @@ fun TogetherAppShell(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     QuickActionTile(
+                        icon = Icons.Rounded.AccountBalanceWallet,
+                        iconTint = MaterialTheme.colorScheme.secondary,
                         title = stringResource(R.string.quick_add_expense),
                         subtitle = stringResource(R.string.quick_add_expense_desc),
-                        onClick = {
-                            showQuickAddSheet = false
-                            currentDestination = TogetherDestination.FINANCE
-                        },
-                        modifier = Modifier.weight(1f),
+                        onClick = { dismissAndNavigate { currentDestination = TogetherDestination.FINANCE } },
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                     QuickActionTile(
+                        icon = Icons.Rounded.ShoppingBasket,
+                        iconTint = MaterialTheme.colorScheme.secondary,
                         title = stringResource(R.string.quick_add_grocery),
                         subtitle = stringResource(R.string.quick_add_grocery_desc),
                         onClick = {
-                            showQuickAddSheet = false
-                            mealsSubTab = 0
-                            currentDestination = TogetherDestination.MEALS
+                            dismissAndNavigate {
+                                mealsSubTab = 0
+                                currentDestination = TogetherDestination.MEALS
+                            }
                         },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     QuickActionTile(
+                        icon = Icons.Rounded.Lightbulb,
+                        iconTint = MaterialTheme.colorScheme.tertiary,
                         title = stringResource(R.string.quick_add_idea),
                         subtitle = stringResource(R.string.quick_add_idea_desc),
-                        onClick = {
-                            showQuickAddSheet = false
-                            currentDestination = TogetherDestination.IDEAS
-                        },
-                        modifier = Modifier.weight(1f),
+                        onClick = { dismissAndNavigate { currentDestination = TogetherDestination.IDEAS } },
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                     QuickActionTile(
+                        icon = Icons.Rounded.CalendarMonth,
+                        iconTint = MaterialTheme.colorScheme.primary,
                         title = stringResource(R.string.quick_add_event),
                         subtitle = stringResource(R.string.quick_add_event_desc),
-                        onClick = {
-                            showQuickAddSheet = false
-                            currentDestination = TogetherDestination.CALENDAR
-                        },
-                        modifier = Modifier.weight(1f),
+                        onClick = { dismissAndNavigate { currentDestination = TogetherDestination.CALENDAR } },
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }
             }
@@ -267,14 +325,23 @@ fun TogetherAppShell(
 
 @Composable
 private fun QuickActionTile(
+    icon: ImageVector,
+    iconTint: Color,
     title: String,
     subtitle: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     TogetherSubCard(
-        modifier = modifier.clickable(onClick = onClick),
+        modifier = modifier,
+        onClick = onClick,
     ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = iconTint,
+            modifier = Modifier.size(20.dp),
+        )
         Text(
             text = title,
             style = MaterialTheme.typography.labelLarge,
@@ -292,11 +359,17 @@ private fun QuickActionTile(
 @Preview(name = "Dark FR", showBackground = true, locale = "fr", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun TogetherAppShellPreview() {
-    TogetherTheme {
+    val darkTheme = isSystemInDarkTheme()
+    val configuration = LocalConfiguration.current
+    val locale = ConfigurationCompat.getLocales(configuration)[0] ?: Locale.getDefault()
+    val language = AppLanguage.fromLanguageTag(locale.toLanguageTag())
+
+    TogetherTheme(darkTheme = darkTheme) {
         TogetherAppShell(
-            isDarkTheme = false,
+            isDarkTheme = darkTheme,
             onToggleTheme = {},
-            currentLanguage = AppLanguage.ENGLISH,
+            currentLanguage = language,
+            isSystemLanguage = true,
             onSelectLanguage = {},
         )
     }

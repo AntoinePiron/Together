@@ -12,18 +12,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -45,8 +49,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.os.ConfigurationCompat
 import com.antoinepiron.together.R
 import com.antoinepiron.together.core.designsystem.MemberAvatarBadge
 import com.antoinepiron.together.core.designsystem.StatusPill
@@ -56,22 +65,28 @@ import com.antoinepiron.together.core.designsystem.TogetherSubCard
 import com.antoinepiron.together.core.designsystem.TogetherThemeTokens
 import com.antoinepiron.together.core.i18n.AppLanguage
 import com.antoinepiron.together.core.i18n.LocaleFormatters
+import java.util.Locale
 
 @Composable
 fun HomeScreen(
     isDarkTheme: Boolean,
     onToggleTheme: () -> Unit,
     currentLanguage: AppLanguage,
-    onSelectLanguage: (AppLanguage) -> Unit,
-    onOpenMeals: () -> Unit,
+    isSystemLanguage: Boolean,
+    onSelectLanguage: (AppLanguage?) -> Unit,
+    onOpenMealPlanning: () -> Unit,
     onOpenFinance: () -> Unit,
     onOpenIdeas: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val extended = TogetherThemeTokens.colors
     val configuration = LocalConfiguration.current
-    val locale = remember(configuration) { configuration.locales[0] }
+    val locale = remember(configuration) {
+        ConfigurationCompat.getLocales(configuration)[0] ?: Locale.getDefault()
+    }
     val todayLabel = remember(locale) { LocaleFormatters.formatTodayHeader(locale = locale) }
+    val switchLanguageDesc = stringResource(R.string.action_switch_language)
+    val switchThemeDesc = stringResource(R.string.action_switch_theme)
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -97,12 +112,12 @@ fun HomeScreen(
                         color = extended.hairlineBorder,
                         shape = MaterialTheme.shapes.large,
                     )
-                    .padding(16.dp),
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -111,13 +126,13 @@ fun HomeScreen(
                         MemberAvatarBadge(
                             label = stringResource(R.string.member1_badge),
                             backgroundColor = extended.member1,
-                            contentColor = Color.White,
+                            contentColor = extended.onMember1,
                             size = 38.dp,
                         )
                         MemberAvatarBadge(
                             label = stringResource(R.string.member2_badge),
                             backgroundColor = extended.member2,
-                            contentColor = Color.White,
+                            contentColor = extended.onMember2,
                             size = 38.dp,
                         )
                     }
@@ -127,47 +142,92 @@ fun HomeScreen(
                             text = todayLabel,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = stringResource(R.string.home_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = stringResource(R.string.home_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         var showLanguageMenu by remember { mutableStateOf(false) }
 
                         Box {
                             Box(
                                 modifier = Modifier
-                                    .height(36.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(MaterialTheme.colorScheme.surface)
-                                    .border(1.dp, extended.hairlineBorder, RoundedCornerShape(10.dp))
-                                    .clickable { showLanguageMenu = true }
-                                    .padding(horizontal = 10.dp),
+                                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .clickable(role = Role.Button) { showLanguageMenu = true }
+                                    .semantics { contentDescription = switchLanguageDesc },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text(
-                                    text = currentLanguage.shortCode,
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
+                                Row(
+                                    modifier = Modifier
+                                        .heightIn(min = 36.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(MaterialTheme.colorScheme.surface)
+                                        .border(1.dp, extended.hairlineBorder, RoundedCornerShape(10.dp))
+                                        .padding(start = 8.dp, end = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                ) {
+                                    Text(
+                                        text = currentLanguage.shortCode,
+                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                    Icon(
+                                        imageVector = Icons.Rounded.KeyboardArrowDown,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
                             }
                             DropdownMenu(
                                 expanded = showLanguageMenu,
                                 onDismissRequest = { showLanguageMenu = false },
                             ) {
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = stringResource(R.string.language_system),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                        )
+                                    },
+                                    trailingIcon = if (isSystemLanguage) {
+                                        {
+                                            Icon(
+                                                imageVector = Icons.Rounded.Check,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(16.dp),
+                                            )
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    onClick = {
+                                        showLanguageMenu = false
+                                        onSelectLanguage(null)
+                                    },
+                                )
+                                HorizontalDivider(color = extended.hairlineBorder)
                                 AppLanguage.entries.forEach { language ->
+                                    val selected = !isSystemLanguage && language == currentLanguage
                                     DropdownMenuItem(
                                         text = {
                                             Text(
@@ -175,7 +235,7 @@ fun HomeScreen(
                                                 style = MaterialTheme.typography.bodyMedium,
                                             )
                                         },
-                                        trailingIcon = if (language == currentLanguage) {
+                                        trailingIcon = if (selected) {
                                             {
                                                 Icon(
                                                     imageVector = Icons.Rounded.Check,
@@ -194,21 +254,30 @@ fun HomeScreen(
                                 }
                             }
                         }
+
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
+                                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                                 .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.surface)
-                                .border(1.dp, extended.hairlineBorder, CircleShape)
-                                .clickable(onClick = onToggleTheme),
+                                .clickable(role = Role.Button, onClick = onToggleTheme)
+                                .semantics { contentDescription = switchThemeDesc },
                             contentAlignment = Alignment.Center,
                         ) {
-                            Icon(
-                                imageVector = if (isDarkTheme) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                                contentDescription = stringResource(R.string.action_switch_theme),
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(18.dp),
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.surface)
+                                    .border(1.dp, extended.hairlineBorder, CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = if (isDarkTheme) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            }
                         }
                     }
                 }
@@ -220,19 +289,18 @@ fun HomeScreen(
             TogetherCard {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(R.string.home_meals_title),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
                     )
-                    Text(
-                        text = stringResource(R.string.home_meals_cta) + " →",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.clickable(onClick = onOpenMeals),
+                    ActionLinkButton(
+                        label = stringResource(R.string.home_meals_cta),
+                        onClick = onOpenMealPlanning,
                     )
                 }
                 Row(
@@ -274,23 +342,24 @@ fun HomeScreen(
             TogetherCard {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(R.string.home_events_title),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
                     )
                     StatusPill(
-                        text = stringResource(R.string.sync_badge),
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        text = stringResource(R.string.status_not_connected),
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Rounded.Sync,
+                                imageVector = Icons.Rounded.CloudOff,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(12.dp),
                             )
                         },
@@ -311,19 +380,18 @@ fun HomeScreen(
             TogetherCard {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(R.string.home_envelopes_title),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
                     )
-                    Text(
-                        text = stringResource(R.string.action_details) + " →",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.clickable(onClick = onOpenFinance),
+                    ActionLinkButton(
+                        label = stringResource(R.string.action_details),
+                        onClick = onOpenFinance,
                     )
                 }
 
@@ -344,13 +412,14 @@ fun HomeScreen(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(R.string.home_envelope_savings),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
                     )
                     Text(
                         text = LocaleFormatters.formatCents(0L, locale = locale),
@@ -411,6 +480,34 @@ fun HomeScreen(
 }
 
 @Composable
+private fun ActionLinkButton(
+    label: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(14.dp),
+        )
+    }
+}
+
+@Composable
 private fun EnvelopeProgressRow(
     label: String,
     balanceFormatted: String,
@@ -420,13 +517,14 @@ private fun EnvelopeProgressRow(
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                 color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
             )
             Text(
                 text = balanceFormatted,

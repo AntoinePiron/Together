@@ -12,15 +12,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
 import com.antoinepiron.together.core.designsystem.TogetherTheme
 import com.antoinepiron.together.core.i18n.AppLanguage
 import com.antoinepiron.together.navigation.TogetherAppShell
+import java.util.Locale
 import android.graphics.Color as AndroidColor
+
+private val DefaultDarkScrim = AndroidColor.argb(0x80, 0x1b, 0x1b, 0x1b)
 
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         setContent {
@@ -33,20 +39,24 @@ class MainActivity : AppCompatActivity() {
                     statusBarStyle = if (effectiveDark) {
                         SystemBarStyle.dark(AndroidColor.TRANSPARENT)
                     } else {
-                        SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                        SystemBarStyle.light(AndroidColor.TRANSPARENT, DefaultDarkScrim)
                     },
                     navigationBarStyle = if (effectiveDark) {
                         SystemBarStyle.dark(AndroidColor.TRANSPARENT)
                     } else {
-                        SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                        SystemBarStyle.light(AndroidColor.TRANSPARENT, DefaultDarkScrim)
                     },
                 )
                 onDispose {}
             }
 
-            val activeTag = AppCompatDelegate.getApplicationLocales()
-                .toLanguageTags()
-                .ifEmpty { resources.configuration.locales[0].language }
+            val configuration = LocalConfiguration.current
+            val appLocales = AppCompatDelegate.getApplicationLocales()
+            val isSystemLanguage = appLocales.isEmpty
+            val activeTag = appLocales.toLanguageTags()
+                .ifEmpty {
+                    (ConfigurationCompat.getLocales(configuration)[0] ?: Locale.getDefault()).toLanguageTag()
+                }
             val currentLanguage = AppLanguage.fromLanguageTag(activeTag)
 
             TogetherTheme(darkTheme = effectiveDark) {
@@ -54,10 +64,14 @@ class MainActivity : AppCompatActivity() {
                     isDarkTheme = effectiveDark,
                     onToggleTheme = { darkThemeOverride = !effectiveDark },
                     currentLanguage = currentLanguage,
+                    isSystemLanguage = isSystemLanguage,
                     onSelectLanguage = { language ->
-                        AppCompatDelegate.setApplicationLocales(
-                            LocaleListCompat.forLanguageTags(language.languageTag),
-                        )
+                        val locales = if (language == null) {
+                            LocaleListCompat.getEmptyLocaleList()
+                        } else {
+                            LocaleListCompat.forLanguageTags(language.languageTag)
+                        }
+                        AppCompatDelegate.setApplicationLocales(locales)
                     },
                 )
             }

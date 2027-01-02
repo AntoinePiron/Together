@@ -114,7 +114,7 @@ fun MealsScreen(
                                 modifier = Modifier.size(20.dp),
                             )
                             StatusPill(
-                                text = stringResource(R.string.phase_notice_format, 2),
+                                text = stringResource(R.string.status_coming_soon),
                                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                             )
@@ -167,7 +167,7 @@ fun MealsScreen(
                                 modifier = Modifier.size(20.dp),
                             )
                             StatusPill(
-                                text = stringResource(R.string.phase_notice_format, 2),
+                                text = stringResource(R.string.status_coming_soon),
                                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                             )
@@ -197,7 +197,7 @@ fun MealsScreen(
                                 modifier = Modifier.size(20.dp),
                             )
                             StatusPill(
-                                text = stringResource(R.string.phase_notice_format, 2),
+                                text = stringResource(R.string.status_coming_soon),
                                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             )

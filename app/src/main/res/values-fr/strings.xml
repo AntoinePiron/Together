@@ -10,23 +10,21 @@
     <string name="nav_finance">Finance</string>
 
     <!-- Common labels & controls -->
-    <string name="action_add">Ajouter</string>
-    <string name="action_see_all">Tout voir</string>
     <string name="action_details">Détails</string>
-    <string name="action_close">Fermer</string>
     <string name="action_switch_theme">Changer de thème</string>
     <string name="action_switch_language">Changer de langue</string>
+    <string name="language_system">Langue du système</string>
     <string name="language_english">English</string>
     <string name="language_french">Français</string>
-    <string name="member1_label">member1</string>
-    <string name="member2_label">member2</string>
+    <string name="member1_label">Membre 1</string>
+    <string name="member2_label">Membre 2</string>
     <string name="member1_badge">M1</string>
     <string name="member2_badge">M2</string>
-    <string name="household_badge">M1+M2</string>
     <string name="filter_all">Tout</string>
     <string name="filter_together">Ensemble</string>
-    <string name="sync_badge">Synchro</string>
-    <string name="phase_notice_format">Phase %1$d prête</string>
+    <string name="status_coming_soon">Bientôt disponible</string>
+    <string name="status_not_connected">Non connecté</string>
+    <string name="coming_soon_snackbar">Bientôt disponible dans une prochaine mise à jour.</string>
 
     <!-- Home dashboard -->
     <string name="home_title">Notre foyer</string>
@@ -37,13 +35,13 @@
     <string name="home_meal_dinner">Soir</string>
     <string name="home_meal_empty">Pas encore planifié</string>
     <string name="home_events_title">Prochains évènements</string>
-    <string name="home_events_empty">Connectez votre calendrier Google partagé en Phase 5 pour afficher vos rendez-vous ici.</string>
+    <string name="home_events_empty">Connectez votre calendrier Google partagé pour afficher vos rendez-vous ici.</string>
     <string name="home_envelopes_title">Enveloppes du mois</string>
     <string name="home_envelope_groceries">Courses</string>
     <string name="home_envelope_dining">Resto &amp; Sorties</string>
     <string name="home_envelope_savings">Épargne à deux</string>
     <string name="home_envelope_provisions">Provisions annuelles</string>
-    <string name="home_ideas_teaser_title">En panne d’inspiration ?</string>
+    <string name="home_ideas_teaser_title">En panne d’inspiration&#160;?</string>
     <string name="home_ideas_teaser_body">Tirez une activité selon votre budget et le temps disponible.</string>
     <string name="home_ideas_teaser_cta">Tirer</string>
     <string name="home_quick_add_desc">Ajout rapide</string>
@@ -58,7 +56,7 @@
     <string name="quick_add_idea">Ajouter une idée</string>
     <string name="quick_add_idea_desc">Avec budget &amp; durée</string>
     <string name="quick_add_event">Ajouter un évènement</string>
-    <string name="quick_add_event_desc">Synchronisé à l’agenda partagé</string>
+    <string name="quick_add_event_desc">À l’agenda partagé</string>
 
     <!-- Meals & Groceries -->
     <string name="meals_tab_groceries">Courses</string>
@@ -68,7 +66,7 @@
     <string name="meals_store_market">Marché local</string>
     <string name="meals_store_frozen">Surgelés</string>
     <string name="meals_groceries_empty_title">Votre liste de courses est vide</string>
-    <string name="meals_groceries_empty_body">La synchronisation hors-ligne temps réel des courses arrive en Phase 2.</string>
+    <string name="meals_groceries_empty_body">Ajoutez vos articles et cochez-les ensemble au magasin.</string>
     <string name="meals_planning_empty_title">Planifiez midi et soir</string>
     <string name="meals_planning_empty_body">Touchez un créneau pour choisir un plat, saisir un repas libre ou envoyer les ingrédients dans Courses.</string>
     <string name="meals_dishes_empty_title">Votre carnet de plats démarre ici</string>
@@ -78,19 +76,18 @@
 
     <!-- Calendar -->
     <string name="calendar_title">Calendrier partagé</string>
-    <string name="calendar_sync_google">Google Calendar</string>
     <string name="calendar_empty_title">Aucun calendrier connecté</string>
-    <string name="calendar_empty_body">La synchro OAuth avec votre calendrier Google partagé et les filtres par membre arriveront en Phase 5.</string>
+    <string name="calendar_empty_body">Connectez votre calendrier Google partagé pour voir vos rendez-vous et les filtrer par membre.</string>
     <string name="calendar_add_event_fab">Évènement</string>
 
     <!-- Idea Box -->
-    <string name="ideas_hero_title">On fait quoi ?</string>
+    <string name="ideas_hero_title">On fait quoi&#160;?</string>
     <string name="ideas_budget_label">Budget</string>
     <string name="ideas_duration_label">Durée</string>
     <string name="ideas_cost_free">Gratuit</string>
-    <string name="ideas_cost_under20">&lt; 20 €</string>
-    <string name="ideas_cost_20to50">20–50 €</string>
-    <string name="ideas_cost_50plus">50 €+</string>
+    <string name="ideas_cost_under20">&lt; 20&#160;€</string>
+    <string name="ideas_cost_20to50">20–50&#160;€</string>
+    <string name="ideas_cost_50plus">50&#160;€+</string>
     <string name="ideas_dur_under1h">&lt; 1h</string>
     <string name="ideas_dur_halfday">Demi-journée</string>
     <string name="ideas_dur_day">Journée</string>
@@ -108,14 +105,14 @@
     <string name="finance_action_transfer">Transférer</string>
     <string name="finance_action_close_month">Clôturer le mois</string>
     <string name="finance_tab_envelopes">Enveloppes</string>
-    <string name="finance_tab_monthly">Suivi mensuel</string>
+    <string name="finance_tab_monthly">Mensuel</string>
     <string name="finance_tab_plan">Plan &amp; Prorata</string>
     <string name="finance_monthly_budget_meta">Budget mensuel</string>
     <string name="finance_savings_meta">Projets à deux</string>
     <string name="finance_provision_meta">Provision multi-mois</string>
     <string name="finance_monthly_empty_title">Virements &amp; suivi mensuel</string>
-    <string name="finance_monthly_empty_body">Les charges fixes, enveloppes créditées et virements par membre s’afficheront ici dès la Phase 4.</string>
+    <string name="finance_monthly_empty_body">Les charges fixes, enveloppes créditées et virements mensuels s’afficheront ici dès votre plan configuré.</string>
     <string name="finance_plan_empty_title">Plans de répartition au prorata</string>
-    <string name="finance_plan_empty_body">Configurez les salaires de member1 et member2, les modes de partage (prorata, 50/50, membre unique) et les dépenses uniques sans toucher aux mois passés.</string>
-    <string name="finance_import_hint">L’import CSV en batch sera disponible dans les paramètres Finance une fois le socle terminé.</string>
+    <string name="finance_plan_empty_body">Configurez les revenus de Membre 1 et Membre 2, les modes de partage (prorata, 50/50, individuel) et les dépenses uniques sans toucher aux mois passés.</string>
+    <string name="finance_import_hint">Vous pourrez importer votre historique (CSV) depuis les paramètres Finance.</string>
 </resources>
