@@ -27,10 +27,10 @@ The visual baseline is the **Warm & Cozy Material 3** theme, supporting both **L
 
 - **Language & UI**: Kotlin, Jetpack Compose, Material 3 (`TogetherTheme` + `CompositionLocalProvider(LocalTogetherColors)` for accent roles dynamically bound to the connected `member1` / `member2` accounts and shared household items).
 - **Architecture**: Single-activity MVVM + Unidirectional Data Flow (UDF) with Coroutines & `StateFlow`.
-- **Navigation**: Navigation Compose with type-safe `@Serializable` routes.
-- **Dependency Injection**: Hilt (`@HiltAndroidApp`, `@HiltViewModel`).
-- **Local Preferences**: Jetpack DataStore Preferences (active theme override, active household ID, last selected store/filter).
-- **Build Configuration**: Gradle Kotlin DSL + Version Catalog (`gradle/libs.versions.toml`), `minSdk = 26`, `targetSdk = 35`, `compileSdk = 35`.
+- **Navigation**: Phase 0 shell uses a Compose tab state holder (`rememberSaveableStateHolder` + `Crossfade`); type-safe Navigation routes are added as push/detail flows arrive in Phase 1+.
+- **Dependency Injection**: Hilt (`@HiltAndroidApp`, `@HiltViewModel`) — added in Phase 1+.
+- **Local Preferences**: Jetpack DataStore Preferences (active theme override, active household ID, last selected store/filter) — added in Phase 1+.
+- **Build Configuration**: Gradle Kotlin DSL + Version Catalog (`gradle/libs.versions.toml`), `minSdk = 26`, `targetSdk = 36`, `compileSdk = 36`, `jvmToolchain(17)`.
 - **Design Tokens**: `RoundedCornerShape(24.dp)` tonal cards with `1.dp` hairline borders, `fontFeatureSettings = "tnum"` on all monetary/date columns, and Material 3 `NavigationBar` with pill indicator.
 
 ### Package / Module Structure
@@ -38,7 +38,7 @@ The visual baseline is the **Warm & Cozy Material 3** theme, supporting both **L
 Starting as a clean single-module (`:app`) package architecture keeps initial iteration fast while remaining trivial to split into Gradle feature modules later:
 
 ```text
-app/src/main/java/com/antoinepiron/together/
+app/src/main/kotlin/com/antoinepiron/together/
 ├── core/
 │   ├── designsystem/   # TogetherTheme, Color, Type, Shape, LocalTogetherColors, reusable cards/chips
 │   ├── model/          # Domain models (Household, GroceryItem, Dish, MealPlanDay, Idea, BudgetPlan, Envelope, ...)

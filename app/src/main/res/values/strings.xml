@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Together</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_meals">Meals</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_ideas">Ideas</string>
+    <string name="nav_finance">Finance</string>
+
+    <!-- Common labels & controls -->
+    <string name="action_details">Details</string>
+    <string name="action_switch_theme">Switch theme</string>
+    <string name="action_switch_language">Switch language</string>
+    <string name="language_system">System default</string>
+    <string name="language_english">English</string>
+    <string name="language_french">Français</string>
+    <string name="member1_label">Member 1</string>
+    <string name="member2_label">Member 2</string>
+    <string name="member1_badge">M1</string>
+    <string name="member2_badge">M2</string>
+    <string name="filter_all">All</string>
+    <string name="filter_together">Together</string>
+    <string name="status_coming_soon">Coming soon</string>
+    <string name="status_not_connected">Not connected</string>
+    <string name="coming_soon_snackbar">Coming soon in an upcoming update.</string>
+
+    <!-- Home dashboard -->
+    <string name="home_title">Our Home</string>
+    <string name="home_subtitle">Have a lovely day together</string>
+    <string name="home_meals_title">On the menu today</string>
+    <string name="home_meals_cta">View week</string>
+    <string name="home_meal_lunch">Lunch</string>
+    <string name="home_meal_dinner">Dinner</string>
+    <string name="home_meal_empty">Not planned yet</string>
+    <string name="home_events_title">Upcoming events</string>
+    <string name="home_events_empty">Connect your shared Google Calendar to see upcoming events here.</string>
+    <string name="home_envelopes_title">Monthly envelopes</string>
+    <string name="home_envelope_groceries">Groceries</string>
+    <string name="home_envelope_dining">Dining &amp; Outings</string>
+    <string name="home_envelope_savings">Shared Savings</string>
+    <string name="home_envelope_provisions">Annual Provisions</string>
+    <string name="home_ideas_teaser_title">Need inspiration?</string>
+    <string name="home_ideas_teaser_body">Draw a shared idea based on your budget and available time.</string>
+    <string name="home_ideas_teaser_cta">Draw</string>
+    <string name="home_quick_add_desc">Quick add</string>
+
+    <!-- Quick actions sheet -->
+    <string name="quick_add_title">Quick add</string>
+    <string name="quick_add_subtitle">Choose what to add to your shared home.</string>
+    <string name="quick_add_expense">Add expense</string>
+    <string name="quick_add_expense_desc">Log on the joint account</string>
+    <string name="quick_add_grocery">Add grocery item</string>
+    <string name="quick_add_grocery_desc">Append to your shared list</string>
+    <string name="quick_add_idea">Add idea</string>
+    <string name="quick_add_idea_desc">Include budget &amp; duration</string>
+    <string name="quick_add_event">Add event</string>
+    <string name="quick_add_event_desc">Add to shared calendar</string>
+
+    <!-- Meals & Groceries -->
+    <string name="meals_tab_groceries">Groceries</string>
+    <string name="meals_tab_planning">Planning</string>
+    <string name="meals_tab_dishes">Dishes</string>
+    <string name="meals_store_supermarket">Supermarket</string>
+    <string name="meals_store_market">Local market</string>
+    <string name="meals_store_frozen">Frozen</string>
+    <string name="meals_groceries_empty_title">Your shopping list is empty</string>
+    <string name="meals_groceries_empty_body">Add items for your next trip and check them off together at the store.</string>
+    <string name="meals_planning_empty_title">Plan lunch and dinner</string>
+    <string name="meals_planning_empty_body">Tap any day slot to assign a saved dish, type a free-text meal, or export ingredients to Groceries.</string>
+    <string name="meals_dishes_empty_title">Your dish catalog starts here</string>
+    <string name="meals_dishes_empty_body">Save your favorite meals with ingredients, optional quantities, and default aisles.</string>
+    <string name="meals_add_dish_fab">New dish</string>
+    <string name="meals_export_ingredients_cta">Add ingredients to list</string>
+
+    <!-- Calendar -->
+    <string name="calendar_title">Shared calendar</string>
+    <string name="calendar_empty_title">No calendar connected yet</string>
+    <string name="calendar_empty_body">Connect your shared Google Calendar to view events together and filter by member.</string>
+    <string name="calendar_add_event_fab">Event</string>
+
+    <!-- Idea Box -->
+    <string name="ideas_hero_title">What should we do?</string>
+    <string name="ideas_budget_label">Budget</string>
+    <string name="ideas_duration_label">Duration</string>
+    <string name="ideas_cost_free">Free</string>
+    <string name="ideas_cost_under20">&lt; €20</string>
+    <string name="ideas_cost_20to50">€20–50</string>
+    <string name="ideas_cost_50plus">€50+</string>
+    <string name="ideas_dur_under1h">&lt; 1h</string>
+    <string name="ideas_dur_halfday">Half-day</string>
+    <string name="ideas_dur_day">Day</string>
+    <string name="ideas_dur_weekend">Weekend</string>
+    <string name="ideas_draw_cta">Draw a random idea</string>
+    <string name="ideas_tab_todo">To do</string>
+    <string name="ideas_tab_done">Done</string>
+    <string name="ideas_empty_title">Your idea box is ready</string>
+    <string name="ideas_empty_body">Add activities with cost and duration tags, then draw one at random together.</string>
+    <string name="ideas_add_fab">New idea</string>
+
+    <!-- Finance -->
+    <string name="finance_joint_account">Joint account · Envelopes</string>
+    <string name="finance_action_expense">Expense</string>
+    <string name="finance_action_transfer">Transfer</string>
+    <string name="finance_action_close_month">Close month</string>
+    <string name="finance_tab_envelopes">Envelopes</string>
+    <string name="finance_tab_monthly">Monthly</string>
+    <string name="finance_tab_plan">Plan &amp; Prorata</string>
+    <string name="finance_monthly_budget_meta">Monthly budget</string>
+    <string name="finance_savings_meta">Shared projects</string>
+    <string name="finance_provision_meta">Multi-month provision</string>
+    <string name="finance_monthly_empty_title">Monthly transfers &amp; summary</string>
+    <string name="finance_monthly_empty_body">Fixed charges, funded envelopes, and monthly transfers will appear here once your budget plan is set up.</string>
+    <string name="finance_plan_empty_title">Versioned prorata split plans</string>
+    <string name="finance_plan_empty_body">Configure incomes for Member 1 and Member 2, split modes (prorata, 50/50, single member), and one-off expenses without affecting past months.</string>
+    <string name="finance_import_hint">You can import past history (CSV) from Finance settings.</string>
+</resources>

@@ -1,6 +1,7 @@
 # Gradle / Android build outputs
 *.iml
 .gradle/
+.kotlin/
 build/
 **/build/
 local.properties
@@ -12,13 +13,28 @@ captures/
 .externalNativeBuild/
 .cxx/
 
-# Signing & Secrets
+# Signing, Firebase & Secrets
 *.jks
 *.keystore
-app/google-services.json
-google-services.json
+*.p12
+*.pfx
+*.pem
+*.key
+*.pk8
+*.pepk
+keystore.properties
+signing.properties
+secrets.properties
+.env
+.env.*
+**/google-services.json
+*firebase-adminsdk*.json
+service-account*.json
+client_secret*.json
+.firebase/
 
-# OS / Misc
+# Diagnostics / OS / Misc
+*.hprof
 .DS_Store
 Thumbs.db
 *.log
