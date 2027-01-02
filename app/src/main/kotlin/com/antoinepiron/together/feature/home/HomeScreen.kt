@@ -20,18 +20,24 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,13 +54,15 @@ import com.antoinepiron.together.core.designsystem.TabularNumberModifier
 import com.antoinepiron.together.core.designsystem.TogetherCard
 import com.antoinepiron.together.core.designsystem.TogetherSubCard
 import com.antoinepiron.together.core.designsystem.TogetherThemeTokens
+import com.antoinepiron.together.core.i18n.AppLanguage
 import com.antoinepiron.together.core.i18n.LocaleFormatters
 
 @Composable
 fun HomeScreen(
     isDarkTheme: Boolean,
     onToggleTheme: () -> Unit,
-    onToggleLanguage: () -> Unit,
+    currentLanguage: AppLanguage,
+    onSelectLanguage: (AppLanguage) -> Unit,
     onOpenMeals: () -> Unit,
     onOpenFinance: () -> Unit,
     onOpenIdeas: () -> Unit,
@@ -136,21 +144,55 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .height(36.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(MaterialTheme.colorScheme.surface)
-                                .border(1.dp, extended.hairlineBorder, RoundedCornerShape(10.dp))
-                                .clickable(onClick = onToggleLanguage)
-                                .padding(horizontal = 10.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.language_toggle_label),
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
+                        var showLanguageMenu by remember { mutableStateOf(false) }
+
+                        Box {
+                            Box(
+                                modifier = Modifier
+                                    .height(36.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(MaterialTheme.colorScheme.surface)
+                                    .border(1.dp, extended.hairlineBorder, RoundedCornerShape(10.dp))
+                                    .clickable { showLanguageMenu = true }
+                                    .padding(horizontal = 10.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = currentLanguage.shortCode,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showLanguageMenu,
+                                onDismissRequest = { showLanguageMenu = false },
+                            ) {
+                                AppLanguage.entries.forEach { language ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = stringResource(language.labelRes),
+                                                style = MaterialTheme.typography.bodyMedium,
+                                            )
+                                        },
+                                        trailingIcon = if (language == currentLanguage) {
+                                            {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Check,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(16.dp),
+                                                )
+                                            }
+                                        } else {
+                                            null
+                                        },
+                                        onClick = {
+                                            showLanguageMenu = false
+                                            onSelectLanguage(language)
+                                        },
+                                    )
+                                }
+                            }
                         }
                         Box(
                             modifier = Modifier

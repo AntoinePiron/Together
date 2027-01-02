@@ -14,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.os.LocaleListCompat
 import com.antoinepiron.together.core.designsystem.TogetherTheme
+import com.antoinepiron.together.core.i18n.AppLanguage
 import com.antoinepiron.together.navigation.TogetherAppShell
 import android.graphics.Color as AndroidColor
 
@@ -43,16 +44,20 @@ class MainActivity : AppCompatActivity() {
                 onDispose {}
             }
 
+            val activeTag = AppCompatDelegate.getApplicationLocales()
+                .toLanguageTags()
+                .ifEmpty { resources.configuration.locales[0].language }
+            val currentLanguage = AppLanguage.fromLanguageTag(activeTag)
+
             TogetherTheme(darkTheme = effectiveDark) {
                 TogetherAppShell(
                     isDarkTheme = effectiveDark,
                     onToggleTheme = { darkThemeOverride = !effectiveDark },
-                    onToggleLanguage = {
-                        val currentTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
-                        val systemTag = resources.configuration.locales[0].language
-                        val isFrench = currentTag.startsWith("fr") || (currentTag.isEmpty() && systemTag == "fr")
-                        val nextLocale = if (isFrench) "en" else "fr"
-                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(nextLocale))
+                    currentLanguage = currentLanguage,
+                    onSelectLanguage = { language ->
+                        AppCompatDelegate.setApplicationLocales(
+                            LocaleListCompat.forLanguageTags(language.languageTag),
+                        )
                     },
                 )
             }

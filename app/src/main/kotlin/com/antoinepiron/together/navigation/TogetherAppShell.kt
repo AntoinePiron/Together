@@ -42,6 +42,7 @@ import com.antoinepiron.together.R
 import com.antoinepiron.together.core.designsystem.TogetherSubCard
 import com.antoinepiron.together.core.designsystem.TogetherTheme
 import com.antoinepiron.together.core.designsystem.TogetherThemeTokens
+import com.antoinepiron.together.core.i18n.AppLanguage
 import com.antoinepiron.together.feature.calendar.CalendarScreen
 import com.antoinepiron.together.feature.finance.FinanceScreen
 import com.antoinepiron.together.feature.home.HomeScreen
@@ -53,7 +54,8 @@ import com.antoinepiron.together.feature.meals.MealsScreen
 fun TogetherAppShell(
     isDarkTheme: Boolean,
     onToggleTheme: () -> Unit,
-    onToggleLanguage: () -> Unit,
+    currentLanguage: AppLanguage,
+    onSelectLanguage: (AppLanguage) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var currentDestination by rememberSaveable { mutableStateOf(TogetherDestination.HOME) }
@@ -170,7 +172,8 @@ fun TogetherAppShell(
                     TogetherDestination.HOME -> HomeScreen(
                         isDarkTheme = isDarkTheme,
                         onToggleTheme = onToggleTheme,
-                        onToggleLanguage = onToggleLanguage,
+                        currentLanguage = currentLanguage,
+                        onSelectLanguage = onSelectLanguage,
                         onOpenMeals = { currentDestination = TogetherDestination.MEALS },
                         onOpenFinance = { currentDestination = TogetherDestination.FINANCE },
                         onOpenIdeas = { currentDestination = TogetherDestination.IDEAS },
@@ -293,7 +296,8 @@ private fun TogetherAppShellPreview() {
         TogetherAppShell(
             isDarkTheme = false,
             onToggleTheme = {},
-            onToggleLanguage = {},
+            currentLanguage = AppLanguage.ENGLISH,
+            onSelectLanguage = {},
         )
     }
 }

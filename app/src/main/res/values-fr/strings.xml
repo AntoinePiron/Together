@@ -16,7 +16,8 @@
     <string name="action_close">Fermer</string>
     <string name="action_switch_theme">Changer de thème</string>
     <string name="action_switch_language">Changer de langue</string>
-    <string name="language_toggle_label">FR</string>
+    <string name="language_english">English</string>
+    <string name="language_french">Français</string>
     <string name="member1_label">member1</string>
     <string name="member2_label">member2</string>
     <string name="member1_badge">M1</string>
